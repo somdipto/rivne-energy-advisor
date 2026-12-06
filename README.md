@@ -18,14 +18,14 @@ question -> advisor.py (intent route)
          -> engine.py (deterministic calculations, pure Python)
          -> rag.py    (pure-Python TF-IDF retrieval over corpus/)
          -> LLM (free-tier HF Inference) OR template fallback
-         -> Gradio UI (app.py, HF Spaces SDK) with cited sources + raw engine JSON
+         -> Streamlit UI (app.py) with cited sources + raw engine JSON
 ```
 
 ## Run locally
 
 ```
 pip install -r requirements.txt
-python app.py  # serves the Gradio UI on port 7860
+streamlit run app.py
 ```
 
 Optional: set `HF_TOKEN` (free Hugging Face token) and `HF_MODEL` for the LLM
@@ -46,7 +46,7 @@ deterministic computation + cited retrieval + LLM explanation.
 
 ## Third-party components
 
-- Gradio (Apache-2.0) for the UI (also the Hugging Face Spaces SDK).
+- Streamlit (Apache-2.0) for the UI. Deployed free on Streamlit Community Cloud.
 - Hugging Face Inference API (free tier) for the optional explanation model
   (default Qwen/Qwen2.5-1.5B-Instruct, Apache-2.0).
 - No other runtime dependencies; retrieval is implemented from scratch.
